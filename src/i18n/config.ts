@@ -31,3 +31,11 @@ export function otherLanguageUrl(current: URL, target: Locale): string {
   url.host = base.host;
   return url.toString();
 }
+
+// canonical + hreflang for one page: the same path on both domains
+export function alternatesFor(path: string) {
+  return {
+    canonical: path || '/',
+    languages: { en: `${siteUrls.en}${path}`, de: `${siteUrls.de}${path}`, 'x-default': `${siteUrls.en}${path}` },
+  };
+}

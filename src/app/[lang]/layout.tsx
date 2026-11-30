@@ -8,7 +8,7 @@ import Footer from "../../components/Footer";
 import 'react-toastify/dist/ReactToastify.css';
 import { ToastContainer } from 'react-toastify';
 import Script from 'next/script';
-import { isLocale, Locale, locales, siteUrls } from "../../i18n/config";
+import { alternatesFor, isLocale, Locale, locales, siteUrls } from "../../i18n/config";
 import { getDictionary } from "../../i18n/dictionaries";
 import { I18nProvider } from "../../i18n/I18nProvider";
 
@@ -32,11 +32,8 @@ export function generateMetadata({ params }: Props): Metadata {
     description: meta.description,
     keywords: ["freelance developer", "fullstack developer", "React", "TypeScript", "Node.js", "AI-assisted development", "LLM integration", "Technical leadership", "Germany", "remote"],
     authors: [{ name: "Tobias Wust", url }],
-    alternates: {
-      canonical: "/",
-      // tell search engines both domains are the same site in two languages
-      languages: { en: siteUrls.en, de: siteUrls.de, "x-default": siteUrls.en },
-    },
+    // both domains are the same site in two languages; subpages set their own path (alternatesFor)
+    alternates: alternatesFor(""),
     openGraph: {
       title: meta.title,
       description: meta.description,

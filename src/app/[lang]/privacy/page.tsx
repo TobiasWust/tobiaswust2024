@@ -1,8 +1,12 @@
-import { isLocale } from "../../../i18n/config";
+import type { Metadata } from "next";
+import { alternatesFor, isLocale } from "../../../i18n/config";
 import { getDictionary } from "../../../i18n/dictionaries";
+
+export const metadata: Metadata = { title: "Datenschutzerklärung – Tobias Wust", alternates: alternatesFor("/privacy") };
 
 // Keep this in sync with what the site actually loads: hosting + form (Netlify), analytics (GoatCounter),
 // images (Cloudinary), skill logos (cdn.svgporn.com, simpleicons.org), browser storage (theme, achievements).
+
 export default function Privacy({ params }: { params: { lang: string } }) {
   const lang = isLocale(params.lang) ? params.lang : "en";
 

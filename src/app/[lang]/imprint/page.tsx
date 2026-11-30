@@ -1,6 +1,11 @@
 import Link from "next/link";
-import { isLocale } from "../../../i18n/config";
+import type { Metadata } from "next";
+import { alternatesFor, isLocale } from "../../../i18n/config";
 import { getDictionary } from "../../../i18n/dictionaries";
+
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  return { title: `${getDictionary(isLocale(params.lang) ? params.lang : "en").legal.imprint} – Tobias Wust`, alternates: alternatesFor("/imprint") };
+}
 
 export default function Imprint({ params }: { params: { lang: string } }) {
   const { legal } = getDictionary(isLocale(params.lang) ? params.lang : "en");
